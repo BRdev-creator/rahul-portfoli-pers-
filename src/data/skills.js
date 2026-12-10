@@ -1,8 +1,30 @@
 export const skillGroups = [
-  { title: 'Frontend', items: ['HTML', 'CSS', 'JavaScript', 'React.js', 'Responsive Web Design'] },
-  { title: 'Programming', items: ['C', 'C++', 'C#', 'Python'] },
-  { title: 'Game Development', items: ['Unity', 'Game Design', 'Interactive Gameplay Development'] },
-  { title: 'Design', items: ['Figma', 'UI/UX Design', 'Interface Planning'] },
-  { title: 'Creative Tools', items: ['DaVinci Resolve', 'CapCut', 'Filmora'] },
-  { title: 'Development Workflow', items: ['Debugging', 'Testing', 'Problem Solving', 'AI-assisted Development'] }
+  {
+    number: '01',
+    label: 'Web systems',
+    description:
+      'Building responsive interfaces and translating concepts into usable web experiences.',
+    skills: ['HTML', 'CSS', 'JavaScript', 'React.js', 'Responsive Design']
+  },
+  {
+    number: '02',
+    label: 'Programming',
+    description:
+      'Working across programming fundamentals, application logic and technical problem-solving.',
+    skills: ['C++', 'C#', 'Python', 'Debugging', 'Testing']
+  },
+  {
+    number: '03',
+    label: 'Interactive development',
+    description:
+      'Exploring game systems, interaction design and real-time digital experiences.',
+    skills: ['Unity', 'Game Development', 'Interaction Design', 'Creative Coding']
+  },
+  {
+    number: '04',
+    label: 'Design and production',
+    description:
+      'Planning interfaces, shaping visual direction and presenting ideas with clarity.',
+    skills: ['Figma', 'UI/UX Design', 'Interface Planning', 'Video Editing']
+  }
 ]
