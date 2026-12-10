@@ -1,28 +1,68 @@
-import Navbar from './components/Navbar.jsx'
-import Hero from './components/Hero.jsx'
-import About from './components/About.jsx'
-import Skills from './components/Skills.jsx'
-import Projects from './components/Projects.jsx'
-import Experience from './components/Experience.jsx'
-import Contact from './components/Contact.jsx'
-import Footer from './components/Footer.jsx'
+import { Suspense, lazy } from 'react'
+import Navbar from './components/Navbar'
+import Hero from './components/Hero'
+import Story from './components/Story'
+import Skills from './components/Skills'
+import Projects from './components/Projects'
+import Education from './components/Education'
+import Contact from './components/Contact'
+import Footer from './components/Footer'
+import SceneErrorBoundary from './scenes/SceneErrorBoundary'
+import { useSmoothScroll } from './hooks/useSmoothScroll'
+import { useCinematicMotion } from './hooks/useCinematicMotion'
 
-const sections = [
+const HeroScene = lazy(() => import('./scenes/HeroScene'))
+
+export const navigation = [
   { id: 'home', label: 'Home' },
-  { id: 'about', label: 'About' },
+  { id: 'story', label: 'Story' },
   { id: 'skills', label: 'Skills' },
   { id: 'projects', label: 'Projects' },
-  { id: 'experience', label: 'Experience' },
+  { id: 'education', label: 'Education' },
   { id: 'contact', label: 'Contact' }
 ]
 
+function SceneFallback() {
+  return (
+    <div className="scene-fallback" aria-hidden="true">
+      <span className="scene-fallback__orb" />
+      <span className="scene-fallback__ring scene-fallback__ring--one" />
+      <span className="scene-fallback__ring scene-fallback__ring--two" />
+    </div>
+  )
+}
+
 export default function App() {
-  return <>
-    <a className="skip-link" href="#main">Skip to content</a>
-    <Navbar sections={sections} />
-    <main id="main">
-      <Hero /><About /><Skills /><Projects /><Experience /><Contact />
-    </main>
-    <Footer sections={sections} />
-  </>
+  useSmoothScroll()
+  useCinematicMotion()
+
+  return (
+    <>
+      <a className="skip-link" href="#main-content">
+        Skip to content
+      </a>
+
+      <div className="noise" aria-hidden="true" />
+
+      <Navbar items={navigation} />
+
+      <main id="main-content">
+        <Hero>
+          <SceneErrorBoundary fallback={<SceneFallback />}>
+            <Suspense fallback={<SceneFallback />}>
+              <HeroScene />
+            </Suspense>
+          </SceneErrorBoundary>
+        </Hero>
+
+        <Story />
+        <Skills />
+        <Projects />
+        <Education />
+        <Contact />
+      </main>
+
+      <Footer items={navigation} />
+    </>
+  )
 }
