@@ -1,24 +1,141 @@
-import { useReveal } from '../hooks/useReveal.js'
-import { projects } from '../data/projects.js'
+import { projects } from '../data/projects'
 
-function ProjectCard({ project }) {
-  const { ref, visible } = useReveal({ threshold: 0.12 })
-  return <article ref={ref} className={`reveal ${visible ? 'is-visible' : ''} project`}>
-    <div className="project__media">
-      {project.image ? <img src={project.image} alt={`${project.title} cover`} loading="lazy" className="project__img" /> : <div className="project__placeholder" role="img" aria-label={`${project.title} visual placeholder`}><span className="project__placeholder-mark">{project.title.charAt(0)}</span><span className="project__placeholder-cat">{project.category}</span></div>}
-      <span className={`project__status status--${project.status.toLowerCase().replace(/[^a-z]+/g, '-')}`}>{project.status}</span>
+function CrownVisual() {
+  return (
+    <div className="project-visual project-visual--crown" aria-hidden="true">
+      <div className="crown-symbol">
+        <span />
+        <span />
+        <span />
+      </div>
+
+      <p>CROWNSHARD</p>
+      <small>Games · Worlds · Digital Identity</small>
     </div>
-    <div className="project__body">
-      <p className="project__category">{project.category}</p><h3 className="project__title">{project.title}</h3><p className="project__desc">{project.description}</p>
-      <dl className="project__meta"><div><dt>Role</dt><dd>{project.role}</dd></div><div><dt>Tech</dt><dd>{project.tech.join(' · ')}</dd></div></dl>
-      {project.url && <a href={project.url} className="project__link" target="_blank" rel="noreferrer">View Project <span aria-hidden="true">→</span></a>}
+  )
+}
+
+function LanguageVisual() {
+  return (
+    <div className="project-visual project-visual--language" aria-hidden="true">
+      <div className="language-interface">
+        <div className="language-interface__top">
+          <span>Progress path</span>
+          <span>A1 → C2</span>
+        </div>
+
+        <p>Good evening, Rahul.</p>
+        <strong>What would you like to practise?</strong>
+
+        <div className="language-interface__paths">
+          <i />
+          <i />
+          <i />
+          <i />
+        </div>
+
+        <div className="language-interface__prompt">
+          Ask your AI tutor
+        </div>
+      </div>
     </div>
-  </article>
+  )
+}
+
+function ProjectArtwork({ project }) {
+  if (project.image) {
+    return (
+      <img
+        className="project__image"
+        src={project.image}
+        alt={`${project.title} project cover`}
+        loading="lazy"
+        width="1600"
+        height="1000"
+      />
+    )
+  }
+
+  return project.visual === 'crown' ? <CrownVisual /> : <LanguageVisual />
 }
 
 export default function Projects() {
-  return <section id="projects" className="section projects">
-    <div className="section__head"><p className="section__kicker">Projects</p><h2 className="section__title">Featured work.</h2><p className="section__sub">Web development, creative direction and projects currently taking shape.</p></div>
-    <div className="projects__grid">{projects.map((project) => <ProjectCard key={project.id} project={project} />)}</div>
-  </section>
+  return (
+    <section id="projects" className="projects section-space">
+      <div className="shell">
+        <header className="section-heading section-heading--split" data-reveal>
+          <div>
+            <p className="eyebrow">Selected work</p>
+            <h2>
+              Two ideas.
+              <br />
+              <em>Two different worlds.</em>
+            </h2>
+          </div>
+
+          <p>
+            A focused selection showing Rahul’s interest in brand-led creative
+            technology and structured product experiences.
+          </p>
+        </header>
+
+        <div className="projects__list">
+          {projects.map((project) => (
+            <article
+              className={`project project--${project.slug}`}
+              key={project.slug}
+              data-reveal
+            >
+              <div className="project__art">
+                <ProjectArtwork project={project} />
+
+                <span className="project__status">
+                  {project.status}
+                </span>
+              </div>
+
+              <div className="project__content">
+                <div className="project__number">{project.number}</div>
+
+                <div>
+                  <p className="eyebrow">{project.eyebrow}</p>
+                  <h3>{project.title}</h3>
+                  <p className="project__statement">{project.statement}</p>
+                  <p className="project__description">{project.description}</p>
+                </div>
+
+                <dl className="project__details">
+                  <div>
+                    <dt>Role</dt>
+                    <dd>{project.role}</dd>
+                  </div>
+
+                  <div>
+                    <dt>Built with</dt>
+                    <dd>{project.technologies.join(' · ')}</dd>
+                  </div>
+                </dl>
+
+                {project.url ? (
+                  <a
+                    className="project__link"
+                    href={project.url}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Visit project
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                ) : (
+                  <p className="project__link project__link--disabled">
+                    Case study link coming later
+                  </p>
+                )}
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
 }
