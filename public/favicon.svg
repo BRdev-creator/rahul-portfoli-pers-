@@ -1,4 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="RR monogram">
-  <rect width="64" height="64" rx="14" fill="#0b0b0d"/>
-  <text x="50%" y="50%" dy="0.36em" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="30" font-weight="600" fill="#d8b472" letter-spacing="-1">RR</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#090909"/>
+  <path
+    d="M17 47V17h14.5c8 0 13 4.1 13 11 0 5-2.7 8.4-7.1 9.9L47 47H36.8l-8-8.1h-2.7V47H17Zm9.1-16.3h4.7c3 0 4.6-1.2 4.6-3.5 0-2.2-1.6-3.3-4.6-3.3h-4.7v6.8Z"
+    fill="#d8bd87"
+  />
 </svg>
