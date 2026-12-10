@@ -18,7 +18,7 @@ function ProjectCard({ project }) {
 
 export default function Projects() {
   return <section id="projects" className="section projects">
-    <div className="section__head"><p className="section__kicker">Projects</p><h2 className="section__title">Featured work.</h2><p className="section__sub">Independent games, academic engineering projects and web builds — including work still in development.</p></div>
+    <div className="section__head"><p className="section__kicker">Projects</p><h2 className="section__title">Featured work.</h2><p className="section__sub">Web development, creative direction and projects currently taking shape.</p></div>
     <div className="projects__grid">{projects.map((project) => <ProjectCard key={project.id} project={project} />)}</div>
   </section>
 }
