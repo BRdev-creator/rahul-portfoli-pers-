@@ -1,16 +1,46 @@
-import { useReveal } from '../hooks/useReveal.js'
-
-const EMAIL = 'brdevteam25@gmail.com'
-const LINKEDIN_URL = ''
+const email = 'brdevteam25@gmail.com'
 
 export default function Contact() {
-  const { ref, visible } = useReveal()
-  return <section id="contact" className="section contact">
-    <div ref={ref} className={`reveal ${visible ? 'is-visible' : ''} contact__inner`}>
-      <p className="section__kicker">Contact</p><h2 className="contact__title">Have an idea?<br />Let&apos;s build something.</h2>
-      <p className="contact__sub">Open to collaborations, game projects and web builds. The fastest way to reach me is by email.</p>
-      <div className="contact__actions"><a href={`mailto:${EMAIL}`} className="btn btn--gold">Email Me</a>{LINKEDIN_URL ? <a href={LINKEDIN_URL} className="btn btn--ghost" target="_blank" rel="noreferrer">LinkedIn</a> : <span className="btn btn--ghost is-disabled" aria-disabled="true" title="LinkedIn link coming soon">LinkedIn (soon)</span>}</div>
-      <a className="contact__email" href={`mailto:${EMAIL}`}>{EMAIL}</a>
-    </div>
-  </section>
+  return (
+    <section id="contact" className="contact section-space">
+      <div className="contact__light" aria-hidden="true" />
+
+      <div className="shell contact__inner">
+        <p className="eyebrow" data-reveal>
+          A new idea can start here
+        </p>
+
+        <h2 data-reveal>
+          Have an idea?
+          <br />
+          <em>Let’s build something.</em>
+        </h2>
+
+        <p className="contact__introduction" data-reveal>
+          For creative collaborations, web projects or conversations about
+          interactive technology, email is the best place to begin.
+        </p>
+
+        <a
+          className="contact__email"
+          href={`mailto:${email}?subject=Project%20conversation%20with%20Rahul`}
+          data-reveal
+        >
+          <span>{email}</span>
+          <i aria-hidden="true">↗</i>
+        </a>
+
+        <div className="contact__links" data-reveal>
+          <span>Social profiles will be added when real URLs are available.</span>
+
+          <a
+            href={`mailto:${email}?subject=Hello%20Rahul`}
+            aria-label="Send Rahul an email"
+          >
+            Email
+          </a>
+        </div>
+      </div>
+    </section>
+  )
 }
